@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chula Korat P'Rahut — เฉลยสายรหัส Demo</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#FFEAF2] via-[#FFF8FB] to-[#F3FAFF] text-slate-800 antialiased m-0 p-0">
+  <!-- Bright Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-pink-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 to-rose-500 text-white font-bold text-base flex items-center justify-center shrink-0 shadow-md shadow-pink-200">
+          CK
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-base sm:text-lg text-slate-800 truncate">Chula Korat • เฉลยสายรหัส</div>
+          <div class="text-xs sm:text-sm text-slate-500 truncate">ระบบคำใบ้พี่รหัส ค่ายจุฬาฯ-โคราช</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="session-badge" class="hidden text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full"></span>
+        <button id="btn-download-html" type="button" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 transition">
+          ⬇ ดาวน์โหลด .HTML
+        </button>
+        <button id="btn-reset-demo" type="button" class="text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-pink-300 hover:text-pink-600 transition">
+          รีเซ็ตข้อมูล
+        </button>
+        <button id="btn-logout" type="button" class="hidden text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100 transition">
+          ออกจากระบบ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
+    <!-- VIEW 1: LOGIN -->
+    <section id="view-login" class="space-y-8">
+      <!-- Main Login Card -->
+      <div class="bg-white border border-pink-100 rounded-3xl p-6 sm:p-9 shadow-xl shadow-pink-100/50 space-y-6">
+        <div class="space-y-1.5">
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-800">เข้าสู่ระบบสายรหัส Chula Korat</h1>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            เลือกบทบาทด้านล่างเพื่อเข้าดูคำใบ้พี่รหัส หรือจัดการคำใบ้ให้น้องรหัส
+          </p>
+        </div>
+
+        <!-- Spacious 2-Button Role Switcher -->
+        <div class="grid grid-cols-2 gap-3.5" role="tablist">
+          <button type="button" id="tab-role-camper" class="text-sm sm:text-base font-bold py-3.5 px-4 rounded-2xl border-2 transition">
+            ลูกค่าย (น้องค่าย)
+          </button>
+          <button type="button" id="tab-role-staff" class="text-sm sm:text-base font-bold py-3.5 px-4 rounded-2xl border-2 transition">
+            พี่ค่าย (Staff)
+          </button>
+        </div>
+
+        <div id="login-error" class="hidden text-sm p-4 rounded-2xl border border-rose-200 text-rose-600 bg-rose-50 font-medium"></div>
+
+        <form id="login-form" class="space-y-5" novalidate>
+          <div class="space-y-2">
+            <label for="login-username" class="block text-sm font-semibold text-slate-700">ชื่อผู้ใช้งาน (Username)</label>
+            <input
+              id="login-username"
+              type="text"
+              placeholder="เช่น camper101"
+              class="w-full text-base px-4 py-3 rounded-xl bg-slate-50/70 text-slate-800 border border-slate-200 focus:bg-white focus:outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100 transition"
+              required
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="login-password" class="block text-sm font-semibold text-slate-700">รหัสผ่าน (Password)</label>
+            <input
+              id="login-password"
+              type="password"
+              placeholder="รหัสผ่านตัวอย่าง: 1234"
+              class="w-full text-base px-4 py-3 rounded-xl bg-slate-50/70 text-slate-800 border border-slate-200 focus:bg-white focus:outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100 transition"
+              required
+            />
+          </div>
+
+          <button type="submit" class="w-full text-base font-bold py-3.5 px-5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-200 hover:from-pink-600 hover:to-rose-600 transition">
+            เข้าสู่ระบบ
+          </button>
+        </form>
+      </div>
+
+      <!-- Filtered Quick Demo Accounts for Active Role -->
+      <aside class="bg-white/90 border border-pink-100 rounded-3xl p-6 sm:p-8 shadow-lg shadow-pink-100/40 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <h2 id="demo-list-heading" class="text-base sm:text-lg font-bold text-slate-800">บัญชีทดลองใช้งาน</h2>
+            <p id="demo-list-subtitle" class="text-sm text-slate-500 leading-relaxed">
+              คลิกเพื่อเข้าสู่ระบบได้ทันทีโดยไม่ต้องพิมพ์รหัสผ่าน
+            </p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-pink-50 text-pink-600 border border-pink-200">
+            รหัสผ่าน: 1234
+          </span>
+        </div>
+
+        <div id="demo-filtered-list" class="space-y-3.5"></div>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: CAMPER (ลูกค่าย) -->
+    <section id="view-camper" class="hidden space-y-8">
+      <!-- Step 1: Camper ID Lookup Card -->
+      <div class="bg-white border border-pink-100 rounded-3xl p-6 sm:p-8 shadow-xl shadow-pink-100/50 space-y-5">
+        <div class="space-y-2">
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-pink-50 text-pink-600 border border-pink-200">
+            สำหรับลูกค่าย
+          </span>
+          <h2 id="camper-account-heading" class="text-xl font-bold text-slate-800">ค้นหาข้อมูลและคำใบ้พี่รหัส</h2>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            กรอกรหัสประจำตัวลูกค่ายของคุณ เพื่อเปิดดูบัตรประจำตัวและอ่านคำใบ้จากพี่รหัส
+          </p>
+        </div>
+
+        <form id="camper-lookup-form" class="flex flex-col sm:flex-row gap-3 pt-1">
+          <input
+            id="input-camper-code"
+            type="text"
+            placeholder="กรอกรหัสประจำตัว เช่น CK69-101"
+            class="flex-1 text-base px-4 py-3 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 focus:bg-white focus:outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100 transition"
+          />
+          <div class="flex gap-2.5">
+            <button type="submit" class="flex-1 sm:flex-none text-sm sm:text-base font-bold px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-200 hover:from-pink-600 hover:to-rose-600 transition">
+              เปิดดูข้อมูล
+            </button>
+            <button type="button" id="btn-fill-own-code" class="text-sm font-semibold px-4 py-3 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition">
+              ใช้รหัสของฉัน
+            </button>
+          </div>
+        </form>
+
+        <div id="camper-lookup-error" class="hidden text-sm p-4 rounded-2xl border border-rose-200 text-rose-600 bg-rose-50 font-medium"></div>
+      </div>
+
+      <!-- Unlocked Profile + Read-Only Hints -->
+      <div id="camper-unlocked-area" class="hidden space-y-8">
+        <!-- Personal Profile Card (ชื่อ รร ชั้นปี กลุ่ม สี) -->
+        <div class="bg-white border border-sky-100 rounded-3xl p-6 sm:p-8 shadow-lg shadow-sky-100/50 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <span id="camper-verified-code" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200"></span>
+              <h3 id="camper-fullname-title" class="text-xl font-bold text-slate-800 pt-0.5">ชื่อ-นามสกุล</h3>
+            </div>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
+              ยืนยันตัวตนเรียบร้อย
+            </span>
+          </div>
+
+          <div id="camper-profile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- P'Rahut Status Banner -->
+        <div id="camper-prahut-box" class="rounded-3xl p-6 sm:p-8 border shadow-md space-y-2.5"></div>
+
+        <!-- Read-only Hints Feed -->
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800">คำใบ้จากพี่รหัส</h3>
+              <p class="text-sm text-slate-500 mt-0.5">คลิกที่รูปภาพเพื่อขยายดูภาพขนาดใหญ่ได้</p>
+            </div>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 shadow-sm">
+              อ่านได้อย่างเดียว (Read-only)
+            </span>
+          </div>
+
+          <div id="camper-hints-container" class="space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STAFF / พี่ค่าย -->
+    <section id="view-staff" class="hidden space-y-8">
+      <!-- Staff Pairing Summary Header -->
+      <div class="bg-gradient-to-br from-amber-50/90 via-white to-pink-50/60 border border-amber-200/80 rounded-3xl p-6 sm:p-8 shadow-lg shadow-amber-100/40 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                สำหรับพี่ค่าย (Staff)
+              </span>
+              <span id="staff-quota-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-pink-200 text-pink-700"></span>
+            </div>
+            <h2 id="staff-title" class="text-xl font-bold text-slate-800 pt-0.5">พี่ค่าย</h2>
+            <p id="staff-assigned-subtitle" class="text-sm text-slate-600 font-medium"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-toggle-reveal" class="text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border transition"></button>
+            <button type="button" id="btn-switch-to-camper" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl bg-white border border-pink-200 text-pink-700 hover:bg-pink-50 transition">
+              สลับไปลองฝั่งน้องคนนี้ →
+            </button>
+          </div>
+        </div>
+
+        <div id="staff-camper-summary" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Create / Edit Form Card -->
+      <div class="bg-white border border-pink-100 rounded-3xl p-6 sm:p-8 shadow-xl shadow-pink-100/50 space-y-5">
+        <div class="space-y-1">
+          <h3 id="crud-form-heading" class="text-lg sm:text-xl font-bold text-slate-800">เขียนคำใบ้ใหม่ให้น้องรหัส</h3>
+          <p class="text-sm text-slate-500">
+            พิมพ์ข้อความคำใบ้ และแนบรูปภาพประกอบได้หลายข้อตามต้องการ
+          </p>
+        </div>
+
+        <div id="crud-form-error" class="hidden text-sm p-4 rounded-2xl border border-rose-200 text-rose-600 bg-rose-50 font-medium"></div>
+
+        <form id="hint-crud-form" class="space-y-5" novalidate>
+          <input type="hidden" id="editing-hint-id" value="" />
+
+          <div class="space-y-2">
+            <label for="hint-text" class="block text-sm font-semibold text-slate-700">ข้อความคำใบ้</label>
+            <textarea
+              id="hint-text"
+              rows="4"
+              placeholder="พิมพ์คำใบ้สนุกๆ ให้น้องทาย เช่น พี่ชอบซื้อนมชมพูโรงอาหารวิศวะฯ ทุกบ่าย..."
+              class="w-full text-base px-4 py-3 rounded-2xl bg-slate-50/70 text-slate-800 border border-slate-200 focus:bg-white focus:outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100 resize-y leading-relaxed transition"
+            ></textarea>
+          </div>
+
+          <div class="space-y-3">
+            <span class="block text-sm font-semibold text-slate-700">แนบรูปภาพประกอบ (ไม่บังคับ)</span>
+
+            <div
+              id="dropzone"
+              tabindex="0"
+              role="button"
+              class="border-2 border-dashed border-pink-200 rounded-2xl p-5 text-center bg-pink-50/50 cursor-pointer hover:bg-pink-50 hover:border-pink-400 transition"
+            >
+              <input id="hint-file-input" type="file" accept="image/*" class="hidden" />
+              <div class="text-sm sm:text-base font-bold text-pink-700">คลิกเพื่อเลือกรูปภาพจากเครื่อง หรือลากไฟล์มาวาง</div>
+              <div class="text-xs text-slate-500 mt-1">รองรับไฟล์ JPG, PNG และ WEBP</div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-sample-pinkmilk" class="text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700 transition">
+                + ใช้รูปตัวอย่าง: นมชมพู &amp; เกียร์
+              </button>
+              <button type="button" id="btn-sample-koratcat" class="text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700 transition">
+                + ใช้รูปตัวอย่าง: แมวโคราช
+              </button>
+            </div>
+
+            <div id="draft-image-box" class="hidden pt-2 space-y-2.5">
+              <div class="rounded-2xl overflow-hidden border border-pink-200 bg-slate-50 inline-block max-w-full shadow-sm">
+                <img id="draft-image-preview" src="" alt="ตัวอย่างรูปที่แนบ" class="max-h-48 w-auto object-cover block" />
+              </div>
+              <div>
+                <button type="button" id="btn-clear-image" class="text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 transition">
+                  ลบรูปแนบนี้ออก
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" id="btn-submit-hint" class="text-sm sm:text-base font-bold py-3 px-6 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-200 hover:from-pink-600 hover:to-rose-600 transition">
+              + บันทึกคำใบ้
+            </button>
+            <button type="button" id="btn-cancel-edit" class="hidden text-sm sm:text-base font-semibold py-3 px-5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              ยกเลิกการแก้ไข
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Hints List (Read / Update / Delete) -->
+      <div class="space-y-5">
+        <div class="px-1">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800">คำใบ้ทั้งหมดที่ส่งให้น้องแล้ว</h3>
+          <p id="staff-hint-counter" class="text-sm text-slate-500 mt-0.5"></p>
+        </div>
+
+        <div id="staff-hints-container" class="space-y-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Zoom Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="bg-white border border-pink-100 rounded-3xl p-4 max-w-2xl w-full space-y-3 shadow-2xl">
+      <div class="rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center">
+        <img id="lightbox-image" src="" alt="รูปคำใบ้ขยาย" class="max-h-[72vh] w-auto object-contain block" />
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="btn-close-lightbox" class="text-sm font-semibold px-4 py-2 rounded-xl bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100 transition">
+          ปิดรูปภาพ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_PINK_MILK = "data:image/jpeg;base64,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";
+
+    const SAMPLE_KORAT_CAT = "data:image/jpeg;base64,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";
+
+    const STORAGE_KEY = "chula_korat_prahut_artifact_v2";
+
+    function buildSeedData() {
+      return {
+        campers: [
+          {
+            camperCode: "CK69-101",
+            username: "camper101",
+            password: "1234",
+            fullName: "น.ส.พิมพ์ชนก สุขสวัสดิ์ (น้องพราว)",
+            school: "รร.สุรนารีวิทยา",
+            grade: "ชั้น ม.5",
+            group: "กลุ่ม 1 — ประตูชุมพล",
+            colorName: "สีชมพูจุฬาฯ",
+            colorHex: "#f43f7a"
+          },
+          {
+            camperCode: "CK69-102",
+            username: "camper102",
+            password: "1234",
+            fullName: "นายธนภัทร วัฒนากุล (น้องต้นน้ำ)",
+            school: "รร.ราชสีมาวิทยาลัย",
+            grade: "ชั้น ม.6",
+            group: "กลุ่ม 2 — ผ้าไหมปักธงชัย",
+            colorName: "สีฟ้าสดใส",
+            colorHex: "#0ea5e9"
+          },
+          {
+            camperCode: "CK69-103",
+            username: "camper103",
+            password: "1234",
+            fullName: "น.ส.ณัฐณิชา ศรีนคร (น้องข้าวฟ่าง)",
+            school: "รร.บุญวัฒนา",
+            grade: "ชั้น ม.4",
+            group: "กลุ่ม 3 — เขาใหญ่",
+            colorName: "สีเหลืองซันไชน์",
+            colorHex: "#f59e0b"
+          }
+        ],
+        staffUsers: [
+          {
+            username: "staff_101",
+            password: "1234",
+            mentorName: "พี่ภูมิ — นายภูมิภัทร รัตนากร",
+            faculty: "คณะวิศวกรรมศาสตร์ ปี 3",
+            codename: "พี่รหัสสายเกียร์ #01",
+            quotaText: "User ที่ 1/2 ของพี่ภูมิ (ตกลงรับน้อง 2 คน • แยก 1 User ต่อน้อง)",
+            assignedCamperCode: "CK69-101",
+            isRevealed: false
+          },
+          {
+            username: "staff_102",
+            password: "1234",
+            mentorName: "พี่ภูมิ — นายภูมิภัทร รัตนากร",
+            faculty: "คณะวิศวกรรมศาสตร์ ปี 3",
+            codename: "พี่รหัสสายเกียร์ #02",
+            quotaText: "User ที่ 2/2 ของพี่ภูมิ (ตกลงรับน้อง 2 คน • แยก 1 User ต่อน้อง)",
+            assignedCamperCode: "CK69-102",
+            isRevealed: false
+          },
+          {
+            username: "staff_103",
+            password: "1234",
+            mentorName: "พี่มิ้นท์ — น.ส.มนัสนันท์ ใจดี",
+            faculty: "คณะแพทยศาสตร์ ปี 2",
+            codename: "พี่รหัสสายเสื้อกาวน์ #03",
+            quotaText: "User ที่ 1/1 ของพี่มิ้นท์ (ตกลงรับน้อง 1 คน • 1 User ต่อน้อง)",
+            assignedCamperCode: "CK69-103",
+            isRevealed: true
+          }
+        ],
+        hints: [
+          {
+            id: "h-101-1",
+            camperCode: "CK69-101",
+            text: "คำใบ้ที่ 1: พี่จบจากโรงเรียนในเมืองโคราชใกล้ลานย่าโม เวลาเรียนที่จุฬาฯ ชอบซื้อ 'นมชมพูเย็น' วางข้างสมุดเลคเชอร์กับพวงกุญแจเกียร์ตามรูปนี้เลย!",
+            imageData: SAMPLE_PINK_MILK,
+            updatedAt: "10 ธ.ค. 69 • 09:15 น."
+          },
+          {
+            id: "h-101-2",
+            camperCode: "CK69-101",
+            text: "คำใบ้ที่ 2: คณะของพี่อยู่ติดหอประชุมจุฬาฯ ในค่ายนี้พี่ใส่ป้ายชื่อสตาฟฝ่ายสวัสดิการ ลองสังเกตพี่ที่ถือกระติกน้ำสีชมพูดูนะ!",
+            imageData: "",
+            updatedAt: "10 ธ.ค. 69 • 11:40 น."
+          },
+          {
+            id: "h-102-1",
+            camperCode: "CK69-102",
+            text: "สวัสดีน้องต้นน้ำ! พี่เป็นศิษย์เก่าราชสีมาวิทยาลัยเหมือนกัน ชอบเล่นบาสหลังเลิกเรียน และนั่งรถไฟกลับโคราชทุกเดือนเลย",
+            imageData: "",
+            updatedAt: "10 ธ.ค. 69 • 10:05 น."
+          },
+          {
+            id: "h-103-1",
+            camperCode: "CK69-103",
+            text: "พี่เรียนฝั่งโรงพยาบาลจุฬาฯ พกกระเป๋าผ้าสีชมพูพาสเทลและชอบแวะถ่ายรูปแมวสีสวาทตามรูปแนบนี้เลย ยินดีที่ได้เป็นพี่รหัสนะ!",
+            imageData: SAMPLE_KORAT_CAT,
+            updatedAt: "10 ธ.ค. 69 • 13:20 น."
+          }
+        ]
+      };
+    }
+
+    let fallbackStore = null;
+
+    function getStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      if (!fallbackStore) fallbackStore = buildSeedData();
+      setStore(fallbackStore);
+      return fallbackStore;
+    }
+
+    function setStore(data) {
+      fallbackStore = data;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function nowThaiLabel() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `วันนี้ • ${hh}:${mm} น.`;
+    }
+
+    const state = {
+      loginRole: "camper",
+      session: null, // { role: 'camper'|'staff', username: string }
+      verifiedCamperCode: null,
+      draftImageData: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function updateRoleTabs() {
+      const isCamper = state.loginRole === "camper";
+      $("tab-role-camper").className = isCamper
+        ? "text-sm sm:text-base font-bold py-3.5 px-4 rounded-2xl border-2 border-pink-400 bg-pink-50 text-pink-700 shadow-sm transition"
+        : "text-sm sm:text-base font-bold py-3.5 px-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 hover:border-pink-200 hover:bg-white transition";
+      $("tab-role-staff").className = !isCamper
+        ? "text-sm sm:text-base font-bold py-3.5 px-4 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-800 shadow-sm transition"
+        : "text-sm sm:text-base font-bold py-3.5 px-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 hover:border-amber-200 hover:bg-white transition";
+      $("login-username").placeholder = isCamper ? "เช่น camper101" : "เช่น staff_101";
+      $("login-error").classList.add("hidden");
+    }
+
+    function renderDemoLists() {
+      const store = getStore();
+      const isCamper = state.loginRole === "camper";
+
+      $("demo-list-heading").textContent = isCamper
+        ? "บัญชีตัวอย่าง: ลูกค่าย (น้องค่าย)"
+        : "บัญชีตัวอย่าง: พี่ค่าย (แยก 1 User ต่อน้อง 1 คน)";
+      $("demo-list-subtitle").textContent = isCamper
+        ? "คลิกเลือกบัญชีน้องค่ายเพื่อทดสอบการกรอกรหัสประจำตัวและอ่านคำใบ้"
+        : "พี่ค่ายที่รับน้องหลายคนจะแยก 1 บัญชีต่อน้อง 1 คนตามจำนวนที่ตกลง";
+
+      if (isCamper) {
+        $("demo-filtered-list").innerHTML = store.campers
+          .map(
+            (c) => `
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 hover:shadow-md transition">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm sm:text-base font-bold text-slate-800">${esc(c.fullName)}</span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-600 border border-pink-200">
+                    รหัส ${esc(c.camperCode)}
+                  </span>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-500">
+                  Username: <strong class="text-slate-700">${esc(c.username)}</strong> • ${esc(c.school)} (${esc(c.grade)})
+                </div>
+              </div>
+              <button type="button" data-quick-role="camper" data-quick-user="${esc(c.username)}" class="shrink-0 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-500 hover:text-white hover:border-pink-500 transition">
+                เข้าใช้งานทันที
+              </button>
+            </div>`
+          )
+          .join("");
+      } else {
+        $("demo-filtered-list").innerHTML = store.staffUsers
+          .map((s) => {
+            const c = store.campers.find((x) => x.camperCode === s.assignedCamperCode);
+            return `
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-amber-100 hover:border-amber-300 hover:shadow-md transition">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm sm:text-base font-bold text-slate-800">${esc(s.mentorName)}</span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    ดูแล ${esc(s.assignedCamperCode)}
+                  </span>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-600">
+                  Username: <strong class="text-slate-800">${esc(s.username)}</strong> → น้องรหัส: ${c ? esc(c.fullName) : ""}
+                </div>
+                <div class="text-xs text-slate-400">${esc(s.quotaText)}</div>
+              </div>
+              <button type="button" data-quick-role="staff" data-quick-user="${esc(s.username)}" class="shrink-0 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-500 hover:text-white hover:border-amber-500 transition">
+                เข้าใช้งานทันที
+              </button>
+            </div>`;
+          })
+          .join("");
+      }
+    }
+
+    function buildFourTilesHtml(camper) {
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-1">
+          <div class="text-xs font-medium text-slate-400">โรงเรียน (รร.)</div>
+          <div class="text-sm sm:text-base font-bold text-slate-800">${esc(camper.school)}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-1">
+          <div class="text-xs font-medium text-slate-400">ชั้นปี</div>
+          <div class="text-sm sm:text-base font-bold text-slate-800">${esc(camper.grade)}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-1">
+          <div class="text-xs font-medium text-slate-400">กลุ่ม</div>
+          <div class="text-sm sm:text-base font-bold text-slate-800">${esc(camper.group)}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-1">
+          <div class="text-xs font-medium text-slate-400">สีประจำกลุ่ม</div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full inline-block shrink-0 ring-2 ring-white shadow-sm" style="background:${esc(camper.colorHex)}"></span>
+            <span>${esc(camper.colorName)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCamperWorkspace() {
+      const store = getStore();
+      const camper = store.campers.find((c) => c.username === state.session.username);
+      $("camper-account-heading").textContent = `สวัสดี! บัญชีผู้ใช้งาน ${camper.username}`;
+      $("btn-fill-own-code").textContent = `ใช้รหัสของฉัน (${camper.camperCode})`;
+
+      if (!state.verifiedCamperCode) {
+        $("camper-unlocked-area").classList.add("hidden");
+        return;
+      }
+
+      $("camper-unlocked-area").classList.remove("hidden");
+      $("camper-verified-code").textContent = `รหัสประจำตัวลูกค่าย: ${camper.camperCode}`;
+      $("camper-fullname-title").textContent = camper.fullName;
+      $("camper-profile-cards").innerHTML = buildFourTilesHtml(camper);
+
+      const mentor = store.staffUsers.find((s) => s.assignedCamperCode === camper.camperCode);
+      const hints = store.hints.filter((h) => h.camperCode === camper.camperCode);
+      const prahutBox = $("camper-prahut-box");
+
+      if (mentor && mentor.isRevealed) {
+        prahutBox.className = "rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 shadow-lg shadow-emerald-100/40 space-y-2";
+        prahutBox.innerHTML = `
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+            เปิดเฉลยสายรหัสแล้ว!
+          </span>
+          <div class="text-lg sm:text-xl font-bold text-slate-800 pt-1">${esc(mentor.mentorName)}</div>
+          <div class="text-sm font-semibold text-emerald-700">${esc(mentor.faculty)}</div>
+          <p class="text-sm text-slate-500 pt-1">
+            ยินดีต้อนรับน้องรหัสเข้าสู่ครอบครัว Chula Korat อย่างเป็นทางการนะ!
+          </p>
+        `;
+      } else {
+        prahutBox.className = "rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-amber-50 to-white border border-amber-200 shadow-lg shadow-amber-100/40 space-y-2";
+        prahutBox.innerHTML = `
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+            กำลังอยู่ในช่วงทายคำใบ้พี่รหัส
+          </span>
+          <div class="text-lg sm:text-xl font-bold text-slate-800 pt-1">${mentor ? esc(mentor.codename) : "พี่รหัสปริศนา"}</div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            ตัวจริงของพี่รหัสยังถูกซ่อนเป็นความลับ ลองอ่านคำใบ้ทั้งหมดด้านล่างเพื่อตามหาพี่รหัสของคุณในวันเฉลยสายรหัส!
+          </p>
+        `;
+      }
+
+      if (hints.length === 0) {
+        $("camper-hints-container").innerHTML = `
+          <div class="bg-white border border-pink-100 rounded-3xl p-8 text-center text-sm text-slate-500">
+            ยังไม่มีคำใบ้จากพี่รหัสในขณะนี้ รอพี่รหัสมาเขียนคำใบ้เร็วๆ นี้นะ!
+          </div>
+        `;
+      } else {
+        $("camper-hints-container").innerHTML = hints
+          .map(
+            (h, i) => `
+            <article class="bg-white border border-pink-100 rounded-3xl p-6 sm:p-7 shadow-md shadow-pink-100/30 space-y-4">
+              <div class="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-dashed border-pink-100">
+                <span class="text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-pink-50 text-pink-600 border border-pink-200">
+                  คำใบ้ที่ #${i + 1}
+                </span>
+                <span class="text-xs sm:text-sm text-slate-400">${esc(h.updatedAt)}</span>
+              </div>
+              ${h.text ? `<p class="text-base text-slate-700 whitespace-pre-wrap leading-relaxed m-0">${esc(h.text)}</p>` : ""}
+              ${
+                h.imageData
+                  ? `<div class="pt-1">
+                      <img src="${esc(h.imageData)}" data-zoom="${esc(h.imageData)}" alt="รูปประกอบคำใบ้ที่ ${i + 1}" class="max-h-64 rounded-2xl border border-pink-100 cursor-zoom-in object-cover shadow-sm" />
+                    </div>`
+                  : ""
+              }
+            </article>`
+          )
+          .join("");
+      }
+    }
+
+    function renderStaffWorkspace() {
+      const store = getStore();
+      const staff = store.staffUsers.find((s) => s.username === state.session.username);
+      const camper = store.campers.find((c) => c.camperCode === staff.assignedCamperCode);
+      const hints = store.hints.filter((h) => h.camperCode === staff.assignedCamperCode);
+
+      $("staff-quota-pill").textContent = staff.quotaText;
+      $("staff-title").textContent = `${staff.mentorName} (${staff.username})`;
+      $("staff-assigned-subtitle").textContent = `ดูแลน้องรหัส: ${camper.fullName} • รหัสประจำตัว ${camper.camperCode}`;
+      $("staff-camper-summary").innerHTML = buildFourTilesHtml(camper);
+
+      const revealBtn = $("btn-toggle-reveal");
+      if (staff.isRevealed) {
+        revealBtn.textContent = "เปิดเฉลยพี่รหัสแล้ว (กดเพื่อซ่อน)";
+        revealBtn.className = "text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-500 text-white border border-emerald-500 shadow-sm hover:bg-emerald-600 transition";
+      } else {
+        revealBtn.textContent = "ยังซ่อนชื่อพี่รหัสอยู่ (กดเพื่อเปิดเฉลย)";
+        revealBtn.className = "text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 hover:border-pink-300 transition";
+      }
+
+      $("staff-hint-counter").textContent = `มีทั้งหมด ${hints.length} คำใบ้ • น้องรหัส (${camper.camperCode}) จะเปิดอ่านได้แบบ Read-only`;
+
+      if (hints.length === 0) {
+        $("staff-hints-container").innerHTML = `
+          <div class="bg-white border border-pink-100 rounded-3xl p-8 text-center text-sm text-slate-500">
+            ยังไม่มีคำใบ้สำหรับน้องคนนี้ เขียนคำใบ้ข้อแรกจากกล่องด้านบนได้เลย!
+          </div>
+        `;
+      } else {
+        $("staff-hints-container").innerHTML = hints
+          .map(
+            (h, i) => `
+            <article class="bg-white border border-pink-100 rounded-3xl p-6 sm:p-7 shadow-md shadow-pink-100/30 space-y-4">
+              <div class="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-dashed border-pink-100">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-pink-50 text-pink-600 border border-pink-200">
+                    คำใบ้ที่ #${i + 1}
+                  </span>
+                  <span class="text-xs sm:text-sm text-slate-400">${esc(h.updatedAt)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-edit-id="${esc(h.id)}" class="text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 hover:bg-pink-50 hover:text-pink-700 hover:border-pink-200 transition">
+                    แก้ไข
+                  </button>
+                  <button type="button" data-delete-id="${esc(h.id)}" class="text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 transition">
+                    ลบ
+                  </button>
+                </div>
+              </div>
+              ${h.text ? `<p class="text-base text-slate-700 whitespace-pre-wrap leading-relaxed m-0">${esc(h.text)}</p>` : ""}
+              ${
+                h.imageData
+                  ? `<div class="pt-1">
+                      <img src="${esc(h.imageData)}" data-zoom="${esc(h.imageData)}" alt="รูปประกอบคำใบ้ที่ ${i + 1}" class="max-h-60 rounded-2xl border border-pink-100 cursor-zoom-in object-cover shadow-sm" />
+                    </div>`
+                  : ""
+              }
+            </article>`
+          )
+          .join("");
+      }
+    }
+
+    function render() {
+      updateRoleTabs();
+      renderDemoLists();
+
+      if (!state.session) {
+        $("view-login").classList.remove("hidden");
+        $("view-camper").classList.add("hidden");
+        $("view-staff").classList.add("hidden");
+        $("session-badge").classList.add("hidden");
+        $("btn-logout").classList.add("hidden");
+        return;
+      }
+
+      $("view-login").classList.add("hidden");
+      $("session-badge").classList.remove("hidden");
+      $("btn-logout").classList.remove("hidden");
+
+      if (state.session.role === "camper") {
+        $("session-badge").textContent = `ลูกค่าย: ${state.session.username}`;
+        $("session-badge").className = "text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200";
+        $("view-camper").classList.remove("hidden");
+        $("view-staff").classList.add("hidden");
+        renderCamperWorkspace();
+      } else {
+        $("session-badge").textContent = `พี่ค่าย: ${state.session.username}`;
+        $("session-badge").className = "text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200";
+        $("view-staff").classList.remove("hidden");
+        $("view-camper").classList.add("hidden");
+        renderStaffWorkspace();
+      }
+    }
+
+    function login(role, username, password) {
+      const store = getStore();
+      const u = username.trim().toLowerCase();
+      if (role === "camper") {
+        const found = store.campers.find((c) => c.username.toLowerCase() === u && c.password === password);
+        if (!found) {
+          $("login-error").textContent = "ชื่อผู้ใช้งานหรือรหัสผ่านลูกค่ายไม่ถูกต้อง (รหัสผ่านตัวอย่างคือ 1234)";
+          $("login-error").classList.remove("hidden");
+          return;
+        }
+        state.session = { role: "camper", username: found.username };
+        state.verifiedCamperCode = null;
+        $("input-camper-code").value = "";
+        $("camper-lookup-error").classList.add("hidden");
+      } else {
+        const found = store.staffUsers.find((s) => s.username.toLowerCase() === u && s.password === password);
+        if (!found) {
+          $("login-error").textContent = "ชื่อผู้ใช้งานหรือรหัสผ่านพี่ค่ายไม่ถูกต้อง (รหัสผ่านตัวอย่างคือ 1234)";
+          $("login-error").classList.remove("hidden");
+          return;
+        }
+        state.session = { role: "staff", username: found.username };
+        resetCrudForm();
+      }
+      $("login-error").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function setDraftImage(dataUrl) {
+      state.draftImageData = dataUrl || "";
+      if (state.draftImageData) {
+        $("draft-image-preview").src = state.draftImageData;
+        $("draft-image-box").classList.remove("hidden");
+      } else {
+        $("draft-image-preview").src = "";
+        $("draft-image-box").classList.add("hidden");
+        $("hint-file-input").value = "";
+      }
+    }
+
+    function resetCrudForm() {
+      $("editing-hint-id").value = "";
+      $("hint-text").value = "";
+      setDraftImage("");
+      $("crud-form-heading").textContent = "เขียนคำใบ้ใหม่ให้น้องรหัส";
+      $("btn-submit-hint").textContent = "+ บันทึกคำใบ้";
+      $("btn-cancel-edit").classList.add("hidden");
+      $("crud-form-error").classList.add("hidden");
+    }
+
+    function processImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          setDraftImage(canvas.toDataURL("image/jpeg", 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    $("tab-role-camper").addEventListener("click", () => {
+      state.loginRole = "camper";
+      updateRoleTabs();
+      renderDemoLists();
+    });
+
+    $("tab-role-staff").addEventListener("click", () => {
+      state.loginRole = "staff";
+      updateRoleTabs();
+      renderDemoLists();
+    });
+
+    $("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      login(state.loginRole, $("login-username").value, $("login-password").value);
+    });
+
+    $("btn-logout").addEventListener("click", () => {
+      state.session = null;
+      state.verifiedCamperCode = null;
+      resetCrudForm();
+      render();
+    });
+
+    $("btn-reset-demo").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      if (btn.getAttribute("data-confirm") !== "1") {
+        btn.setAttribute("data-confirm", "1");
+        btn.textContent = "คลิกซ้ำเพื่อยืนยัน";
+        setTimeout(() => {
+          btn.removeAttribute("data-confirm");
+          btn.textContent = "รีเซ็ตข้อมูล";
+        }, 3000);
+        return;
+      }
+      btn.removeAttribute("data-confirm");
+      btn.textContent = "รีเซ็ตข้อมูล";
+      setStore(buildSeedData());
+      state.session = null;
+      state.verifiedCamperCode = null;
+      resetCrudForm();
+      render();
+    });
+
+    $("btn-fill-own-code").addEventListener("click", () => {
+      if (!state.session || state.session.role !== "camper") return;
+      const store = getStore();
+      const camper = store.campers.find((c) => c.username === state.session.username);
+      if (camper) {
+        $("input-camper-code").value = camper.camperCode;
+        $("camper-lookup-form").requestSubmit();
+      }
+    });
+
+    $("camper-lookup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!state.session || state.session.role !== "camper") return;
+      const store = getStore();
+      const camper = store.campers.find((c) => c.username === state.session.username);
+      const code = $("input-camper-code").value.trim().toUpperCase();
+
+      if (!code) {
+        $("camper-lookup-error").textContent = "กรุณากรอกรหัสประจำตัวลูกค่ายของคุณ";
+        $("camper-lookup-error").classList.remove("hidden");
+        return;
+      }
+      if (code !== camper.camperCode.toUpperCase()) {
+        $("camper-lookup-error").textContent = `รหัส "${code}" ไม่ตรงกับบัญชีผู้ใช้งานของคุณ (รหัสประจำตัวของคุณคือ ${camper.camperCode})`;
+        $("camper-lookup-error").classList.remove("hidden");
+        state.verifiedCamperCode = null;
+        renderCamperWorkspace();
+        return;
+      }
+
+      $("camper-lookup-error").classList.add("hidden");
+      state.verifiedCamperCode = camper.camperCode;
+      renderCamperWorkspace();
+    });
+
+    $("btn-toggle-reveal").addEventListener("click", () => {
+      if (!state.session || state.session.role !== "staff") return;
+      const store = getStore();
+      const staff = store.staffUsers.find((s) => s.username === state.session.username);
+      if (staff) {
+        staff.isRevealed = !staff.isRevealed;
+        setStore(store);
+        renderStaffWorkspace();
+      }
+    });
+
+    $("btn-switch-to-camper").addEventListener("click", () => {
+      if (!state.session || state.session.role !== "staff") return;
+      const store = getStore();
+      const staff = store.staffUsers.find((s) => s.username === state.session.username);
+      const camper = store.campers.find((c) => c.camperCode === staff.assignedCamperCode);
+      if (camper) {
+        login("camper", camper.username, camper.password);
+      }
+    });
+
+    $("dropzone").addEventListener("click", () => $("hint-file-input").click());
+    $("dropzone").addEventListener("dragover", (e) => e.preventDefault());
+    $("dropzone").addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        processImageFile(e.dataTransfer.files[0]);
+      }
+    });
+    $("hint-file-input").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        processImageFile(e.target.files[0]);
+      }
+    });
+
+    $("btn-sample-pinkmilk").addEventListener("click", () => setDraftImage(SAMPLE_PINK_MILK));
+    $("btn-sample-koratcat").addEventListener("click", () => setDraftImage(SAMPLE_KORAT_CAT));
+    $("btn-clear-image").addEventListener("click", () => setDraftImage(""));
+    $("btn-cancel-edit").addEventListener("click", resetCrudForm);
+
+    $("hint-crud-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!state.session || state.session.role !== "staff") return;
+
+      const text = $("hint-text").value.trim();
+      const imageData = state.draftImageData;
+      if (!text && !imageData) {
+        $("crud-form-error").textContent = "กรุณาพิมพ์ข้อความคำใบ้ หรือแนบรูปภาพอย่างน้อย 1 อย่าง";
+        $("crud-form-error").classList.remove("hidden");
+        return;
+      }
+
+      const store = getStore();
+      const staff = store.staffUsers.find((s) => s.username === state.session.username);
+      const editId = $("editing-hint-id").value;
+
+      if (editId) {
+        const target = store.hints.find((h) => h.id === editId && h.camperCode === staff.assignedCamperCode);
+        if (target) {
+          target.text = text;
+          target.imageData = imageData;
+          target.updatedAt = `${nowThaiLabel()} (แก้ไขแล้ว)`;
+        }
+      } else {
+        store.hints.push({
+          id: "h-" + Date.now(),
+          camperCode: staff.assignedCamperCode,
+          text,
+          imageData,
+          updatedAt: nowThaiLabel()
+        });
+      }
+
+      setStore(store);
+      resetCrudForm();
+      renderStaffWorkspace();
+    });
+
+    document.addEventListener("click", (e) => {
+      const quick = e.target.closest("[data-quick-user]");
+      if (quick) {
+        const role = quick.getAttribute("data-quick-role");
+        const user = quick.getAttribute("data-quick-user");
+        state.loginRole = role;
+        $("login-username").value = user;
+        $("login-password").value = "1234";
+        login(role, user, "1234");
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit-id]");
+      if (editBtn) {
+        const id = editBtn.getAttribute("data-edit-id");
+        const store = getStore();
+        const hint = store.hints.find((h) => h.id === id);
+        if (hint) {
+          $("editing-hint-id").value = hint.id;
+          $("hint-text").value = hint.text;
+          setDraftImage(hint.imageData);
+          $("crud-form-heading").textContent = "แก้ไขคำใบ้เดิม";
+          $("btn-submit-hint").textContent = "บันทึกการแก้ไข";
+          $("btn-cancel-edit").classList.remove("hidden");
+          $("crud-form-error").classList.add("hidden");
+          $("hint-text").scrollIntoView({ behavior: "smooth", block: "center" });
+          $("hint-text").focus();
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-delete-id");
+        if (delBtn.getAttribute("data-confirm") !== "1") {
+          delBtn.setAttribute("data-confirm", "1");
+          delBtn.textContent = "ยืนยันลบ?";
+          setTimeout(() => {
+            if (delBtn.isConnected) {
+              delBtn.removeAttribute("data-confirm");
+              delBtn.textContent = "ลบ";
+            }
+          }, 3000);
+          return;
+        }
+        const store = getStore();
+        store.hints = store.hints.filter((h) => h.id !== id);
+        setStore(store);
+        if ($("editing-hint-id").value === id) resetCrudForm();
+        renderStaffWorkspace();
+        return;
+      }
+
+      const zoom = e.target.closest("[data-zoom]");
+      if (zoom) {
+        $("lightbox-image").src = zoom.getAttribute("data-zoom");
+        $("lightbox-modal").classList.remove("hidden");
+      }
+    });
+
+    $("btn-close-lightbox").addEventListener("click", () => $("lightbox-modal").classList.add("hidden"));
+    $("lightbox-modal").addEventListener("click", (e) => {
+      if (e.target === $("lightbox-modal")) $("lightbox-modal").classList.add("hidden");
+    });
+
+    const INITIAL_SOURCE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    $("btn-download-html").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      const blob = new Blob([INITIAL_SOURCE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "chula-korat-p-rahut-demo.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      btn.textContent = "✓ ดาวน์โหลดแล้ว";
+      setTimeout(() => {
+        btn.textContent = "⬇ ดาวน์โหลด .HTML";
+      }, 2500);
+    });
+
+    render();
+  </script>
+</body>
+</html>

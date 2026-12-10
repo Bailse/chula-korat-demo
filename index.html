@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chula Korat P'Rahut — ระบบคำใบ้และเฉลยสายรหัส</title>
+  <meta name="description" content="ระบบคำใบ้พี่รหัสและเฉลยสายรหัส ค่ายจุฬาฯ-โคราช (Chula Korat Camp) สำหรับลูกค่ายและพี่ค่าย (Staff)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CK</div>
+        <div>
+          <p class="brand-text-title">Chula Korat • เฉลยสายรหัส</p>
+          <p class="brand-text-sub">ระบบคำใบ้พี่รหัส ค่ายจุฬาฯ-โคราช</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="session-badge" class="badge hidden"></span>
+        <button type="button" id="btn-reset-demo" class="btn btn-secondary btn-sm">รีเซ็ตข้อมูลตัวอย่าง</button>
+        <button type="button" id="btn-logout" class="btn btn-soft-pink btn-sm hidden">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="stack-xl" aria-labelledby="login-heading">
+      <div class="card">
+        <h1 id="login-heading" class="section-heading">เข้าสู่ระบบสายรหัส Chula Korat</h1>
+        <p class="section-sub">เลือกบทบาทของคุณด้านล่างเพื่อเข้าดูคำใบ้พี่รหัส หรือจัดการคำใบ้ให้น้องรหัส</p>
+
+        <div class="role-switcher" role="tablist" aria-label="เลือกบทบาทผู้ใช้งาน">
+          <button type="button" id="tab-role-camper" class="role-tab active-camper" role="tab" aria-selected="true">
+            ลูกค่าย (น้องค่าย)
+          </button>
+          <button type="button" id="tab-role-staff" class="role-tab" role="tab" aria-selected="false">
+            พี่ค่าย (Staff)
+          </button>
+        </div>
+
+        <div id="login-error" class="alert-error hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-username" class="form-label">ชื่อผู้ใช้งาน (Username)</label>
+            <input
+              type="text"
+              id="login-username"
+              class="form-input"
+              placeholder="เช่น camper101"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">รหัสผ่าน (Password)</label>
+            <input
+              type="password"
+              id="login-password"
+              class="form-input"
+              placeholder="รหัสผ่านตัวอย่าง: 1234"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block">
+            เข้าสู่ระบบ
+          </button>
+        </form>
+      </div>
+
+      <!-- Filtered Demo Accounts for Selected Role -->
+      <aside class="card card-tinted-pink" aria-label="บัญชีตัวอย่างสำหรับทดลองใช้งาน">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <h2 class="section-heading" style="font-size: 1.15rem;" id="demo-panel-title">บัญชีตัวอย่างสำหรับลูกค่าย</h2>
+            <p class="section-sub" id="demo-panel-desc">กดปุ่ม "เข้าใช้งานทันที" เพื่อทดลองระบบโดยไม่ต้องพิมพ์รหัสผ่าน</p>
+          </div>
+          <span class="badge badge-pink">รหัสผ่าน: 1234</span>
+        </div>
+
+        <div class="demo-grid" id="demo-accounts-container"></div>
+      </aside>
+    </section>
+
+    <!-- CAMPER VIEW (ลูกค่าย) -->
+    <section id="view-camper" class="stack-xl hidden" aria-label="หน้าลูกค่าย">
+      <!-- Step 1: Enter Camper ID -->
+      <div class="card card-tinted-pink">
+        <span class="badge badge-pink" style="margin-bottom: 0.75rem;">สำหรับลูกค่าย</span>
+        <h2 class="section-heading" id="camper-welcome-title">ค้นหาข้อมูลและคำใบ้พี่รหัส</h2>
+        <p class="section-sub">กรอกรหัสประจำตัวลูกค่ายของคุณ เพื่อเปิดดูบัตรประจำตัวและอ่านคำใบ้จากพี่รหัส</p>
+
+        <form id="camper-lookup-form" style="display: flex; gap: 0.85rem; flex-wrap: wrap; margin-top: 1.5rem;">
+          <input
+            type="text"
+            id="input-camper-code"
+            class="form-input"
+            style="flex: 1; min-width: 220px;"
+            placeholder="กรอกรหัสประจำตัว เช่น CK69-101"
+            required
+          />
+          <button type="submit" id="btn-lookup-code" class="btn btn-primary">
+            เปิดดูข้อมูลของฉัน
+          </button>
+          <button type="button" id="btn-autofill-own-code" class="btn btn-secondary">
+            กรอกรหัสของฉัน
+          </button>
+        </form>
+
+        <div id="camper-lookup-error" class="alert-error hidden" style="margin-top: 1.1rem; margin-bottom: 0;"></div>
+      </div>
+
+      <!-- Step 2 & 3: Unlocked Profile & Read-Only Hints -->
+      <div id="camper-result-panel" class="stack-xl hidden">
+        <!-- Personal Profile Card -->
+        <div class="card">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+            <div>
+              <span class="badge badge-sky" id="profile-code-badge">รหัสประจำตัว</span>
+              <h3 class="profile-banner-name" id="profile-camper-name">ชื่อ-นามสกุล</h3>
+            </div>
+            <span class="badge badge-mint">ยืนยันตัวตนเรียบร้อย</span>
+          </div>
+
+          <div class="profile-tiles" id="camper-profile-tiles"></div>
+        </div>
+
+        <!-- P'Rahut Reveal Banner -->
+        <div id="camper-prahut-banner" class="card"></div>
+
+        <!-- Read-only Hints Feed -->
+        <div class="stack-lg">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+            <div>
+              <h3 class="section-heading">คำใบ้จากพี่รหัส</h3>
+              <p class="section-sub">คลิกที่รูปภาพในคำใบ้เพื่อขยายดูภาพขนาดใหญ่ได้</p>
+            </div>
+            <span class="badge badge-sky">อ่านได้อย่างเดียว (Read-only)</span>
+          </div>
+
+          <div id="camper-hints-list" class="stack-lg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF VIEW (พี่ค่าย) -->
+    <section id="view-staff" class="stack-xl hidden" aria-label="หน้าพี่ค่าย Staff">
+      <!-- Section 1: 1-User-per-Camper Pairing Card -->
+      <div class="card card-tinted-amber">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;">
+          <div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+              <span class="badge badge-amber">สำหรับพี่ค่าย (Staff)</span>
+              <span class="badge badge-pink" id="staff-quota-badge">1 User ต่อน้อง 1 คน</span>
+            </div>
+            <h2 class="section-heading" id="staff-welcome-title">พี่ค่าย</h2>
+            <p class="section-sub" id="staff-pair-desc"></p>
+          </div>
+
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button type="button" id="btn-toggle-reveal" class="btn btn-secondary btn-sm"></button>
+            <button type="button" id="btn-switch-camper-preview" class="btn btn-soft-pink btn-sm">
+              สลับไปลองฝั่งน้องคนนี้ →
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-tiles" id="staff-assigned-camper-tiles"></div>
+      </div>
+
+      <!-- Section 2: Add / Edit Hint Composer -->
+      <div class="card">
+        <div style="margin-bottom: 1.25rem;">
+          <h3 class="section-heading" id="hint-form-title">เขียนคำใบ้ใหม่ให้น้องรหัส</h3>
+          <p class="section-sub">เพิ่มข้อความคำใบ้ และแนบรูปภาพประกอบได้ไม่จำกัดจำนวนข้อ</p>
+        </div>
+
+        <div id="hint-form-error" class="alert-error hidden"></div>
+
+        <form id="hint-crud-form" novalidate>
+          <input type="hidden" id="editing-hint-id" value="" />
+
+          <div class="form-group">
+            <label for="hint-text-input" class="form-label">ข้อความคำใบ้</label>
+            <textarea
+              id="hint-text-input"
+              class="form-textarea"
+              placeholder="พิมพ์คำใบ้สนุกๆ ให้น้องทาย เช่น พี่ชอบกินนมชมพูโรงอาหารวิศวะฯ..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">แนบรูปภาพประกอบ (ไม่บังคับ)</span>
+
+            <div class="upload-box" id="upload-dropzone" tabindex="0" role="button" aria-label="อัปโหลดรูปภาพ">
+              <input type="file" id="hint-image-input" accept="image/*" class="hidden" />
+              <div style="font-weight: 700; color: var(--pink-deep); font-size: 0.96rem;">
+                คลิกเพื่อเลือกรูปภาพจากเครื่อง หรือลากไฟล์มาวางที่นี่
+              </div>
+              <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.25rem;">
+                รองรับไฟล์ JPG, PNG และ WEBP
+              </div>
+            </div>
+
+            <div style="margin-top: 0.85rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sample-img-1">+ ใช้รูปตัวอย่าง: นมชมพู &amp; เกียร์</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sample-img-2">+ ใช้รูปตัวอย่าง: แมวโคราช</button>
+            </div>
+
+            <div id="hint-image-preview-wrap" class="hidden" style="margin-top: 1.1rem;">
+              <div class="hint-photo-frame" style="margin-top: 0; max-width: 280px;">
+                <img id="hint-image-preview" src="" alt="ตัวอย่างรูปที่แนบ" class="hint-photo" style="max-height: 190px; cursor: default;" />
+              </div>
+              <div style="margin-top: 0.6rem;">
+                <button type="button" id="btn-remove-attached-img" class="btn btn-danger btn-sm">ลบรูปแนบนี้ออก</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
+            <button type="submit" id="btn-save-hint" class="btn btn-primary">
+              + บันทึกคำใบ้
+            </button>
+            <button type="button" id="btn-cancel-edit" class="btn btn-secondary hidden">
+              ยกเลิกการแก้ไข
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Section 3: Existing Hints List -->
+      <div class="stack-lg">
+        <div>
+          <h3 class="section-heading">คำใบ้ทั้งหมดที่ส่งให้น้องแล้ว</h3>
+          <p class="section-sub" id="staff-hints-count-desc"></p>
+        </div>
+
+        <div id="staff-hints-list" class="stack-lg"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="image-lightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <img id="lightbox-img" src="" alt="รูปภาพคำใบ้ขยายใหญ่" />
+      <div style="text-align: right; margin-top: 0.75rem;">
+        <button type="button" id="btn-close-lightbox" class="btn btn-secondary btn-sm">ปิดรูปภาพ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
